@@ -20,7 +20,38 @@ function agregarEdad(){
     // Limpiamos la caja de texto para una nueva entrada
     inputEdad.value = "";
 
-    // Por ahora, imprimimos en consola para verificar (en el paso 3 haremos el renderizado)
+    // Por ahora, imprimimos en consola para verificar 
     console.log("Arreglo Izquierdo:", edadesIzquierda);
     
+    // Invocamos la función de pintar 
+    pintarArregloIzquierda();
+}
+
+function pintarArregloIzquierda() {
+    // Obtenemos la referencia del cuerpo de la tabla izquierda
+    const tabla = document.getElementById('tablaIzquierda');
+    
+    // Limpiamos el contenido actual para que no se dupliquen los datos
+    tabla.innerHTML = "";
+
+    // Recorremos el arreglo izquierdo
+    for (let i = 0; i < edadesIzquierda.length; i++) {
+        // Creamos una nueva fila
+        const fila = document.createElement('tr');
+
+        // Insertamos las 3 columnas requeridas: Valor, Botón Eliminar y Botón Mover
+        // Agregamos placeholders para las funciones de los botones que haremos en los siguientes pasos
+        fila.innerHTML = `
+            <td>${edadesIzquierda[i]}</td>
+            <td>
+                <button class="btn-eliminar" onclick="eliminarIzquierdo(${i})">Eliminar</button>
+            </td>
+            <td>
+                <button class="btn-mover" onclick="moverHaciaDerecha(${i})">➜</button>
+            </td>
+        `;
+
+        // Añadimos la fila al cuerpo de la tabla
+        tabla.appendChild(fila);
+    }
 }
