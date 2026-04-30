@@ -114,3 +114,18 @@ function moverHaciaDerecha(indice) {
     pintarArregloIzquierda();
     pintarArregloDerecha();
 }
+
+function moverHaciaIzquierda(indice) {
+    // Tomamos el elemento del arreglo derecho usando el índice proporcionado
+    const edadAMover = edadesDerecha[indice];
+
+    // Lo agregamos al arreglo izquierdo
+    edadesIzquierda.push(edadAMover);
+
+    // Eliminamos el elemento del arreglo derecho
+    edadesDerecha.splice(indice, 1);
+
+    // Volvemos a pintar ambos arreglos para actualizar la interfaz
+    pintarArregloIzquierda();
+    pintarArregloDerecha();
+}
