@@ -91,3 +91,11 @@ function pintarArregloDerecha() {
         tabla.appendChild(fila);
     }
 }
+
+function eliminarDerecho(indice) {
+    // Al igual que en el lado izquierdo, usamos splice para remover el elemento[cite: 2]
+    edadesDerecha.splice(indice, 1);
+
+    // Refrescamos la tabla derecha para mostrar el cambio[cite: 2]
+    pintarArregloDerecha();
+}
