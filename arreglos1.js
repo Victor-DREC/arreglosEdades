@@ -47,7 +47,7 @@ function pintarArregloIzquierda() {
                 <button class="btn-eliminar" onclick="eliminarIzquierdo(${i})">Eliminar</button>
             </td>
             <td>
-                <button class="btn-mover" onclick="pintarArregloDerecha(${i})">➜</button>
+                <button class="btn-mover" onclick="moverHaciaDerecha(${i})">➜</button>
             </td>
         `;
 
@@ -97,5 +97,20 @@ function eliminarDerecho(indice) {
     edadesDerecha.splice(indice, 1);
 
     // Refrescamos la tabla derecha para mostrar el cambio[cite: 2]
+    pintarArregloDerecha();
+}
+
+function moverHaciaDerecha(indice) {
+    //Obtenemos el valor del arreglo izquierdo en esa posición
+    const edadAMover = edadesIzquierda[indice];
+
+    // Lo agregamos al arreglo derecho usando .push()
+    edadesDerecha.push(edadAMover);
+
+    // Eliminamos el elemento del arreglo izquierdo usando .splice()
+    edadesIzquierda.splice(indice, 1);
+
+    // Volvemos a pintar ambos arreglos para reflejar el cambio[cite: 2]
+    pintarArregloIzquierda();
     pintarArregloDerecha();
 }
