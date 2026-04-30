@@ -47,7 +47,7 @@ function pintarArregloIzquierda() {
                 <button class="btn-eliminar" onclick="eliminarIzquierdo(${i})">Eliminar</button>
             </td>
             <td>
-                <button class="btn-mover" onclick="moverHaciaDerecha(${i})">➜</button>
+                <button class="btn-mover" onclick="pintarArregloDerecha(${i})">➜</button>
             </td>
         `;
 
@@ -64,4 +64,30 @@ function eliminarIzquierdo(indice) {
     // Después de modificar el arreglo, debemos volver a pintar la tabla
     // para que el usuario vea el cambio inmediatamente
     pintarArregloIzquierda();
+}
+
+function pintarArregloDerecha() {
+    // Obtenemos la referencia del cuerpo de la tabla derecha
+    const tabla = document.getElementById('tablaDerecha');
+    
+    // Limpiamos el contenido para evitar duplicados
+    tabla.innerHTML = "";
+
+    // Recorremos el arreglo derecho
+    for (let i = 0; i < edadesDerecha.length; i++) {
+        const fila = document.createElement('tr');
+
+        // Siguiendo el HTML estático: Mover | Valor | Eliminar
+        fila.innerHTML = `
+            <td>
+                <button class="btn-mover" onclick="moverHaciaIzquierda(${i})">⬅</button>
+            </td>
+            <td>${edadesDerecha[i]}</td>
+            <td>
+                <button class="btn-eliminar" onclick="eliminarDerecho(${i})">Eliminar</button>
+            </td>
+        `;
+
+        tabla.appendChild(fila);
+    }
 }
