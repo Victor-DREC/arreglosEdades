@@ -55,3 +55,13 @@ function pintarArregloIzquierda() {
         tabla.appendChild(fila);
     }
 }
+
+function eliminarIzquierdo(indice) {
+    // Utilizamos el método splice para eliminar 1 elemento en la posición 'indice'
+    // El primer parámetro es la posición y el segundo la cantidad de elementos a borrar
+    edadesIzquierda.splice(indice, 1);
+
+    // Después de modificar el arreglo, debemos volver a pintar la tabla
+    // para que el usuario vea el cambio inmediatamente
+    pintarArregloIzquierda();
+}
